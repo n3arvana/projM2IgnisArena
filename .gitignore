@@ -1,0 +1,10 @@
+target/
+data/
+.idea/
+*.iml
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+*.log
