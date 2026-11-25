@@ -188,6 +188,38 @@ void deveFalharQuandoEventoNaoExiste() {
 - **Baixo acoplamento / alta coesão**: a View (agora web) não conhece DAO,
   DAO não conhece Command, Command não conhece SQL nem HTTP
 
+  ## Diagramas
+
+### Diagrama de classes
+
+Entidades do domínio e o padrão Decorator, com atributos e métodos extraídos do código.
+
+![Diagrama de classes](docs/diagramas/diagramadeClasseM2.drawio.png)
+
+[Abrir em tamanho real](docs/diagramas/diagrama-classes.png) · [Arquivo editável (draw.io)](docs/diagramas/diagrama-classes.drawio)
+
+| Notação | Onde aparece |
+|---|---|
+| Associação 1:N (linha simples) | Cliente → Bilhete |
+| Agregação (losango vazado) | Evento → Bilhete (losango no Evento) |
+| Composição (losango cheio) | Bilhete → Comprovante e Bilhete → AdicionalBilhete: o filho não existe sem o bilhete (`ON DELETE CASCADE`) |
+| Herança (triângulo vazado) | Bilhete ← BilhetePista/VIP/Camarote; AdicionalDecorator ← Jersey/Autógrafo/Foto |
+| Implementação (tracejada, triângulo vazado) | IngressoBase e AdicionalDecorator → ItemIngresso |
+| Dependência (tracejada, seta aberta) | AdicionalDecoratorFactory → AdicionalDecorator e OpcaoAdicional (`«create»`) |
+
+### Diagrama de sequência — emissão de bilhete
+
+Fluxo completo do `POST /api/bilhetes/emitir`, incluindo a aplicação dos adicionais pelo Decorator.
+
+![Diagrama de sequência da emissão de bilhete](docs/diagramas/diagramaDeSequenciaM2.drawio.png)
+
+[Abrir em tamanho real](docs/diagramas/diagrama-sequencia.png) · [Arquivo editável (draw.io)](docs/diagramas/diagrama-sequencia.drawio)
+
+- **Estereótipos:** `«Boundary»` recebe a requisição (`BilheteRestController`), `«Controller»` coordena a regra (`EmitirBilheteCommand`, `CalculadoraLote`, as duas Factories) e `«Entidade»` são os objetos de domínio e os DAOs.
+- **Numeração hierárquica:** `1` → `1.1` → `1.1.1` mostra quem chama quem.
+- **Setas tracejadas:** retornos (cinza) e criação de objetos (`<<create>>`).
+- **`loop [para cada adicional escolhido]`:** a cada volta a factory cria o decorator e o `AdicionalBilhete` é adicionado ao bilhete.
+
 ## Estrutura
 
 ```
