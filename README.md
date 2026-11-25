@@ -124,7 +124,7 @@ item.getValor();                        // precoDoLote + 119,90 + 89,90
 - A tela de compra lista os adicionais a partir de `GET /api/adicionais`
   (o preço fica só no back-end) e cada linha do carrinho pode ter adicionais diferentes.
 
-## Testes unitários
+## Testes Unitários Automatizados
 
 Escritos seguindo o material do Prof. Pedro Toledo ("Spring Boot — Testes Unitários").
 
