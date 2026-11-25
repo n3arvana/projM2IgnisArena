@@ -250,16 +250,7 @@ src/main/resources/
 ├── schema.sql
 └── application.properties
 
-Dockerfile          Build multi-stage para deploy (Render/Railway/qualquer host com Docker)
+Dockerfile          Build multi-stage para deploy
 .dockerignore
 .gitignore
 ```
-
-## Observação sobre validação
-
-O código foi revisado manualmente linha a linha (assinaturas de método,
-imports e contratos de interface conferidos entre DAO/impl/Controller/
-Command/Rest). Não foi possível rodar `mvn` neste ambiente de geração
-por falta de acesso à internet para baixar as dependências do Spring —
-recomenda-se rodar `mvn spring-boot:run` localmente antes da apresentação
-para confirmar a build.
