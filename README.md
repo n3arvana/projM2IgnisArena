@@ -1,7 +1,7 @@
-# Gerenciamento de Bilhetes — Eventos de E-Sports Presencial
+# Gerenciamento de Bilhetes — Eventos de E-Sports Presencial Ignis Arena
 
-Projeto M1/M2 — Disciplina Padrões de Projeto (PP), Turma 5ES.
-Grupo 16.
+Projeto M1/M2 — Disciplina Padrões de Projeto, Turma 5° E.
+
 
 ## Domínio
 
@@ -54,7 +54,7 @@ Factory, Builder ou Command.
 
 ## Especificação de Endpoints
 
-Base URL: `http://localhost:8080/api`
+Base URL: `https://ignis-arenas.onrender.com/`
 
 | Método | Rota | Descrição |
 |---|---|---|
@@ -124,9 +124,8 @@ item.getValor();                        // precoDoLote + 119,90 + 89,90
 - A tela de compra lista os adicionais a partir de `GET /api/adicionais`
   (o preço fica só no back-end) e cada linha do carrinho pode ter adicionais diferentes.
 
-## Testes unitários
+## Testes Unitários Automatizados
 
-Escritos seguindo o material do Prof. Pedro Toledo ("Spring Boot — Testes Unitários").
 
 ```bash
 mvn test
@@ -189,98 +188,37 @@ void deveFalharQuandoEventoNaoExiste() {
 - **Baixo acoplamento / alta coesão**: a View (agora web) não conhece DAO,
   DAO não conhece Command, Command não conhece SQL nem HTTP
 
-## Como executar
+  ## Diagramas
 
-Requer Maven e JDK 17+ com acesso à internet na primeira execução
-(para baixar as dependências do Spring Boot/H2).
+### Diagrama de classes
 
-```bash
-mvn spring-boot:run
-```
+Entidades do domínio e o padrão Decorator, com atributos e métodos extraídos do código.
 
-Depois acesse **http://localhost:8080** no navegador — a interface web
-já vem pronta (cadastro de eventos, clientes, emissão de bilhetes e check-in).
+![Diagrama de classes](docs/diagramas/diagramadeClasseM2.drawio.png)
 
-Para gerar o `.jar` executável:
-```bash
-mvn clean package
-java -jar target/eventos-esports.jar
-```
+[Abrir em tamanho real](docs/diagramas/diagrama-classes.png) · [Arquivo editável (draw.io)](docs/diagramas/diagrama-classes.drawio)
 
-O H2 é embarcado (arquivo `./data/eventos-esports.mv.db`, criado
-automaticamente) — não é necessário instalar SGBD externo. O schema é
-criado automaticamente no startup (`DatabaseInitializer` lê
-`src/main/resources/schema.sql`).
+| Notação | Onde aparece |
+|---|---|
+| Associação 1:N (linha simples) | Cliente → Bilhete |
+| Agregação (losango vazado) | Evento → Bilhete (losango no Evento) |
+| Composição (losango cheio) | Bilhete → Comprovante e Bilhete → AdicionalBilhete: o filho não existe sem o bilhete (`ON DELETE CASCADE`) |
+| Herança (triângulo vazado) | Bilhete ← BilhetePista/VIP/Camarote; AdicionalDecorator ← Jersey/Autógrafo/Foto |
+| Implementação (tracejada, triângulo vazado) | IngressoBase e AdicionalDecorator → ItemIngresso |
+| Dependência (tracejada, seta aberta) | AdicionalDecoratorFactory → AdicionalDecorator e OpcaoAdicional (`«create»`) |
 
-> **Aviso no console:** ao rodar, o Java pode exibir um `WARNING` sobre
-> `System::load` restrito (Tomcat tentando carregar uma lib nativa). Isso
-> é apenas um aviso do JDK 21+, não afeta o funcionamento — já configurado
-> para não aparecer com `mvn spring-boot:run`. Se rodar via `java -jar`,
-> adicione a flag manualmente: `java --enable-native-access=ALL-UNNAMED -jar target/eventos-esports.jar`
+### Diagrama de sequência — emissão de bilhete
 
-> **Atenção:** se você já rodou uma versão anterior deste projeto, apague
-> a pasta `data/` antes de rodar de novo — a correção do bug de exclusão
-> alterou uma constraint de chave estrangeira (`ON DELETE CASCADE` em
-> `comprovante`) que só é aplicada em um banco novo.
+Fluxo completo do `POST /api/bilhetes/emitir`, incluindo a aplicação dos adicionais pelo Decorator.
 
-> Ainda existe uma versão console em `com.eventos.Main` (não usa Spring),
-> útil apenas se quiserem demonstrar o CRUD via terminal também.
+![Diagrama de sequência da emissão de bilhete](docs/diagramas/diagramaDeSequenciaM2.drawio.png)
 
-## Deploy (GitHub + Render)
+[Abrir em tamanho real](docs/diagramas/diagrama-sequencia.png) · [Arquivo editável (draw.io)](docs/diagramas/diagrama-sequencia.drawio)
 
-O projeto já vem com um `Dockerfile` pronto — não precisa instalar nada
-extra na plataforma de deploy, ela só constrói a imagem.
-
-### 1. Subir para o GitHub (hospedagem)
-
-```bash
-cd eventos-esports
-git init
-git add .
-git commit -m "Projeto M1 - Gerenciamento de bilhetes e-sports"
-```
-
-Crie um repositório vazio em [github.com/new](https://github.com/new)
-(sem README/gitignore, para não conflitar) e depois:
-
-```bash
-git remote add origin https://github.com/SEU-USUARIO/eventos-esports.git
-git branch -M main
-git push -u origin main
-```
-
-### 2. Deploy no Render (gratuito)
-
-1. Crie uma conta em [render.com](https://render.com) (dá para logar com o GitHub)
-2. **New +** → **Web Service**
-3. Conecte o repositório `eventos-esports` que você acabou de subir
-4. Em **Environment**, escolha **Docker** (o Render detecta o `Dockerfile` sozinho)
-5. **Instance Type**: Free
-6. Clique em **Create Web Service**
-
-O primeiro build demora uns 3–5 minutos (ele baixa o Maven, compila,
-depois monta a imagem final). Quando terminar, o Render te dá uma URL
-tipo `https://eventos-esports.onrender.com` — é essa que você acessa
-depois e coloca na entrega/apresentação.
-
-> **Sobre os dados no plano gratuito:** o Render free apaga o disco a
-> cada novo deploy e "dorme" o serviço após ~15 min sem acesso (o
-> próximo acesso demora ~30-60s para acordar — normal, não é erro).
-> Isso significa que os dados cadastrados no H2 **não persistem** entre
-> reinícios nesse plano. Para a apresentação, é só cadastrar
-> evento/cliente/bilhete de novo ao vivo, ou gerar esses dados minutos
-> antes. Se quiser persistência de verdade, alternativas com disco
-> permanente gratuito: [Fly.io](https://fly.io) (volumes grátis até 3GB)
-> ou trocar o H2 por um Postgres gerenciado gratuito (ex: Render
-> Postgres free ou Supabase) — me avisem se quiserem esse passo a passo.
-
-### Alternativa: Railway
-
-Mesmos passos 1-4 acima, só que em [railway.app](https://railway.app):
-**New Project** → **Deploy from GitHub repo** → ele detecta o
-`Dockerfile` automaticamente. Railway também usa a variável `PORT`
-(já configurada no `application.properties`), então funciona sem
-ajuste nenhum.
+- **Estereótipos:** `«Boundary»` recebe a requisição (`BilheteRestController`), `«Controller»` coordena a regra (`EmitirBilheteCommand`, `CalculadoraLote`, as duas Factories) e `«Entidade»` são os objetos de domínio e os DAOs.
+- **Numeração hierárquica:** `1` → `1.1` → `1.1.1` mostra quem chama quem.
+- **Setas tracejadas:** retornos (cinza) e criação de objetos (`<<create>>`).
+- **`loop [para cada adicional escolhido]`:** a cada volta a factory cria o decorator e o `AdicionalBilhete` é adicionado ao bilhete.
 
 ## Estrutura
 
@@ -306,16 +244,7 @@ src/main/resources/
 ├── schema.sql
 └── application.properties
 
-Dockerfile          Build multi-stage para deploy (Render/Railway/qualquer host com Docker)
+Dockerfile          Build multi-stage para deploy
 .dockerignore
 .gitignore
 ```
-
-## Observação sobre validação
-
-O código foi revisado manualmente linha a linha (assinaturas de método,
-imports e contratos de interface conferidos entre DAO/impl/Controller/
-Command/Rest). Não foi possível rodar `mvn` neste ambiente de geração
-por falta de acesso à internet para baixar as dependências do Spring —
-recomenda-se rodar `mvn spring-boot:run` localmente antes da apresentação
-para confirmar a build.
