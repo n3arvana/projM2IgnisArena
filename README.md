@@ -196,7 +196,7 @@ Entidades do domínio e o padrão Decorator, com atributos e métodos extraídos
 
 ![Diagrama de classes](docs/diagramas/diagramadeClasseM2.drawio.png)
 
-[Abrir em tamanho real](docs/diagramas/diagrama-classes.png) · [Arquivo editável (draw.io)](docs/diagramas/diagrama-classes.drawio)
+[Arquivo editável (draw.io)](docs/diagramas/diagramaDeClasseM2.drawio)
 
 | Notação | Onde aparece |
 |---|---|
@@ -213,7 +213,7 @@ Fluxo completo do `POST /api/bilhetes/emitir`, incluindo a aplicação dos adici
 
 ![Diagrama de sequência da emissão de bilhete](docs/diagramas/diagramaDeSequenciaM2.drawio.png)
 
-[Abrir em tamanho real](docs/diagramas/diagrama-sequencia.png) · [Arquivo editável (draw.io)](docs/diagramas/diagrama-sequencia.drawio)
+[Arquivo editável (draw.io)](docs/diagramas/diagramaDeSequenciaM2.drawio)
 
 - **Estereótipos:** `«Boundary»` recebe a requisição (`BilheteRestController`), `«Controller»` coordena a regra (`EmitirBilheteCommand`, `CalculadoraLote`, as duas Factories) e `«Entidade»` são os objetos de domínio e os DAOs.
 - **Numeração hierárquica:** `1` → `1.1` → `1.1.1` mostra quem chama quem.
