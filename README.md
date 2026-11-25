@@ -1,7 +1,7 @@
-# Gerenciamento de Bilhetes — Eventos de E-Sports Presencial
+# Gerenciamento de Bilhetes — Eventos de E-Sports Presencial Ignis Arena
 
-Projeto M1/M2 — Disciplina Padrões de Projeto (PP), Turma 5ES.
-Grupo 16.
+Projeto M1/M2 — Disciplina Padrões de Projeto, Turma 5° E.
+
 
 ## Domínio
 
