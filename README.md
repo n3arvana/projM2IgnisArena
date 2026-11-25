@@ -190,7 +190,7 @@ void deveFalharQuandoEventoNaoExiste() {
 
   ## Diagramas
 
-### Diagrama de classes
+### Diagrama de Classes
 
 Entidades do domínio e o padrão Decorator, com atributos e métodos extraídos do código.
 
@@ -201,13 +201,13 @@ Entidades do domínio e o padrão Decorator, com atributos e métodos extraídos
 | Notação | Onde aparece |
 |---|---|
 | Associação 1:N (linha simples) | Cliente → Bilhete |
-| Agregação (losango vazado) | Evento → Bilhete (losango no Evento) |
-| Composição (losango cheio) | Bilhete → Comprovante e Bilhete → AdicionalBilhete: o filho não existe sem o bilhete (`ON DELETE CASCADE`) |
-| Herança (triângulo vazado) | Bilhete ← BilhetePista/VIP/Camarote; AdicionalDecorator ← Jersey/Autógrafo/Foto |
-| Implementação (tracejada, triângulo vazado) | IngressoBase e AdicionalDecorator → ItemIngresso |
-| Dependência (tracejada, seta aberta) | AdicionalDecoratorFactory → AdicionalDecorator e OpcaoAdicional (`«create»`) |
+| Agregação | Evento → Bilhete (losango no Evento) |
+| Composição  | Bilhete → Comprovante e Bilhete → AdicionalBilhete: o filho não existe sem o bilhete (`ON DELETE CASCADE`) |
+| Herança  | Bilhete ← BilhetePista/VIP/Camarote; AdicionalDecorator ← Jersey/Autógrafo/Foto |
+| Implementação  | IngressoBase e AdicionalDecorator → ItemIngresso |
+| Dependência  | AdicionalDecoratorFactory → AdicionalDecorator e OpcaoAdicional (`«create»`) |
 
-### Diagrama de sequência — emissão de bilhete
+### Diagrama de Sequência — Emissão de Bilhete
 
 Fluxo completo do `POST /api/bilhetes/emitir`, incluindo a aplicação dos adicionais pelo Decorator.
 
@@ -243,6 +243,8 @@ src/main/resources/
 ├── static/img/         Imagem de fundo
 ├── schema.sql
 └── application.properties
+docs/
+└── diagramas/      PNGs e fontes .drawio dos diagramas de classes e de sequência
 
 Dockerfile          Build multi-stage para deploy
 .dockerignore
