@@ -189,43 +189,6 @@ void deveFalharQuandoEventoNaoExiste() {
 - **Baixo acoplamento / alta coesão**: a View (agora web) não conhece DAO,
   DAO não conhece Command, Command não conhece SQL nem HTTP
 
-## Como executar
-
-Requer Maven e JDK 17+ com acesso à internet na primeira execução
-(para baixar as dependências do Spring Boot/H2).
-
-```bash
-mvn spring-boot:run
-```
-
-Depois acesse **http://localhost:8080** no navegador — a interface web
-já vem pronta (cadastro de eventos, clientes, emissão de bilhetes e check-in).
-
-Para gerar o `.jar` executável:
-```bash
-mvn clean package
-java -jar target/eventos-esports.jar
-```
-
-O H2 é embarcado (arquivo `./data/eventos-esports.mv.db`, criado
-automaticamente) — não é necessário instalar SGBD externo. O schema é
-criado automaticamente no startup (`DatabaseInitializer` lê
-`src/main/resources/schema.sql`).
-
-> **Aviso no console:** ao rodar, o Java pode exibir um `WARNING` sobre
-> `System::load` restrito (Tomcat tentando carregar uma lib nativa). Isso
-> é apenas um aviso do JDK 21+, não afeta o funcionamento — já configurado
-> para não aparecer com `mvn spring-boot:run`. Se rodar via `java -jar`,
-> adicione a flag manualmente: `java --enable-native-access=ALL-UNNAMED -jar target/eventos-esports.jar`
-
-> **Atenção:** se você já rodou uma versão anterior deste projeto, apague
-> a pasta `data/` antes de rodar de novo — a correção do bug de exclusão
-> alterou uma constraint de chave estrangeira (`ON DELETE CASCADE` em
-> `comprovante`) que só é aplicada em um banco novo.
-
-> Ainda existe uma versão console em `com.eventos.Main` (não usa Spring),
-> útil apenas se quiserem demonstrar o CRUD via terminal também.
-
 ## Estrutura
 
 ```
