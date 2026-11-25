@@ -54,7 +54,7 @@ Factory, Builder ou Command.
 
 ## Especificação de Endpoints
 
-Base URL: `http://localhost:8080/api`
+Base URL: `https://ignis-arenas.onrender.com/`
 
 | Método | Rota | Descrição |
 |---|---|---|
