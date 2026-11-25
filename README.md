@@ -226,62 +226,6 @@ criado automaticamente no startup (`DatabaseInitializer` lê
 > Ainda existe uma versão console em `com.eventos.Main` (não usa Spring),
 > útil apenas se quiserem demonstrar o CRUD via terminal também.
 
-## Deploy (GitHub + Render)
-
-O projeto já vem com um `Dockerfile` pronto — não precisa instalar nada
-extra na plataforma de deploy, ela só constrói a imagem.
-
-### 1. Subir para o GitHub (hospedagem)
-
-```bash
-cd eventos-esports
-git init
-git add .
-git commit -m "Projeto M1 - Gerenciamento de bilhetes e-sports"
-```
-
-Crie um repositório vazio em [github.com/new](https://github.com/new)
-(sem README/gitignore, para não conflitar) e depois:
-
-```bash
-git remote add origin https://github.com/SEU-USUARIO/eventos-esports.git
-git branch -M main
-git push -u origin main
-```
-
-### 2. Deploy no Render (gratuito)
-
-1. Crie uma conta em [render.com](https://render.com) (dá para logar com o GitHub)
-2. **New +** → **Web Service**
-3. Conecte o repositório `eventos-esports` que você acabou de subir
-4. Em **Environment**, escolha **Docker** (o Render detecta o `Dockerfile` sozinho)
-5. **Instance Type**: Free
-6. Clique em **Create Web Service**
-
-O primeiro build demora uns 3–5 minutos (ele baixa o Maven, compila,
-depois monta a imagem final). Quando terminar, o Render te dá uma URL
-tipo `https://eventos-esports.onrender.com` — é essa que você acessa
-depois e coloca na entrega/apresentação.
-
-> **Sobre os dados no plano gratuito:** o Render free apaga o disco a
-> cada novo deploy e "dorme" o serviço após ~15 min sem acesso (o
-> próximo acesso demora ~30-60s para acordar — normal, não é erro).
-> Isso significa que os dados cadastrados no H2 **não persistem** entre
-> reinícios nesse plano. Para a apresentação, é só cadastrar
-> evento/cliente/bilhete de novo ao vivo, ou gerar esses dados minutos
-> antes. Se quiser persistência de verdade, alternativas com disco
-> permanente gratuito: [Fly.io](https://fly.io) (volumes grátis até 3GB)
-> ou trocar o H2 por um Postgres gerenciado gratuito (ex: Render
-> Postgres free ou Supabase) — me avisem se quiserem esse passo a passo.
-
-### Alternativa: Railway
-
-Mesmos passos 1-4 acima, só que em [railway.app](https://railway.app):
-**New Project** → **Deploy from GitHub repo** → ele detecta o
-`Dockerfile` automaticamente. Railway também usa a variável `PORT`
-(já configurada no `application.properties`), então funciona sem
-ajuste nenhum.
-
 ## Estrutura
 
 ```
