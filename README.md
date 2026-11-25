@@ -243,6 +243,7 @@ src/main/resources/
 ├── static/img/         Imagem de fundo
 ├── schema.sql
 └── application.properties
+
 docs/
 └── diagramas/      PNGs e fontes .drawio dos diagramas de classes e de sequência
 
