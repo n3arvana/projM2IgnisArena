@@ -1,0 +1,294 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Diagrama de Classes - Entidades e Decorator" id="diagClassesDecorator">
+    <mxGraphModel dx="3535" dy="2028" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="2120" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="zona1" parent="1" style="rounded=1;arcSize=1;dashed=1;fillColor=none;strokeWidth=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontStyle=1;fontSize=14;html=1;whiteSpace=wrap;" value="Modelo de Domínio" vertex="1">
+          <mxGeometry height="1132" width="1660" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="zona2" parent="1" style="rounded=1;arcSize=1;dashed=1;fillColor=none;strokeWidth=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontStyle=1;fontSize=14;html=1;whiteSpace=wrap;" value="Padrão Decorator" vertex="1">
+          <mxGeometry height="888" width="1570" x="20" y="1192" as="geometry" />
+        </mxCell>
+        <mxCell id="cliente" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="Cliente" vertex="1">
+          <mxGeometry height="390" width="370" x="60" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cliente_a" parent="cliente" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="- idCliente: Integer&lt;br&gt;- nome: String&lt;br&gt;- cpf: String&lt;br&gt;- email: String&lt;br&gt;- telefone: String&lt;br&gt;- dataNascimento: LocalDate&lt;br&gt;- endereco: String" vertex="1">
+          <mxGeometry height="122" width="370" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cliente_l" parent="cliente" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;" value="" vertex="1">
+          <mxGeometry height="8" width="370" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="cliente_m" parent="cliente" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="+ getIdCliente(): Integer&lt;br&gt;+ setIdCliente(idCliente: Integer): void&lt;br&gt;+ getNome(): String&lt;br&gt;+ setNome(nome: String): void&lt;br&gt;+ getCpf(): String&lt;br&gt;+ setCpf(cpf: String): void&lt;br&gt;+ getEmail(): String&lt;br&gt;+ setEmail(email: String): void&lt;br&gt;+ getTelefone(): String&lt;br&gt;+ setTelefone(telefone: String): void&lt;br&gt;+ getDataNascimento(): LocalDate&lt;br&gt;+ setDataNascimento(dataNascimento: LocalDate): void&lt;br&gt;+ getEndereco(): String&lt;br&gt;+ setEndereco(endereco: String): void" vertex="1">
+          <mxGeometry height="234" width="370" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="evento" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="Evento" vertex="1">
+          <mxGeometry height="582" width="400" x="60" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="evento_a" parent="evento" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="- idEvento: Integer&lt;br&gt;- nome: String&lt;br&gt;- jogo: String&lt;br&gt;- dataHora: LocalDateTime&lt;br&gt;- local: String&lt;br&gt;- endereco: String&lt;br&gt;- capacidadeTotal: int&lt;br&gt;- capacidadeDisponivel: int&lt;br&gt;- precoBase: double&lt;br&gt;- status: StatusEvento" vertex="1">
+          <mxGeometry height="170" width="400" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="evento_l" parent="evento" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;" value="" vertex="1">
+          <mxGeometry height="8" width="400" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="evento_m" parent="evento" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="+ getIdEvento(): Integer&lt;br&gt;+ setIdEvento(idEvento: Integer): void&lt;br&gt;+ getNome(): String&lt;br&gt;+ setNome(nome: String): void&lt;br&gt;+ getJogo(): String&lt;br&gt;+ setJogo(jogo: String): void&lt;br&gt;+ getDataHora(): LocalDateTime&lt;br&gt;+ setDataHora(dataHora: LocalDateTime): void&lt;br&gt;+ getLocal(): String&lt;br&gt;+ setLocal(local: String): void&lt;br&gt;+ getEndereco(): String&lt;br&gt;+ setEndereco(endereco: String): void&lt;br&gt;+ getCapacidadeTotal(): int&lt;br&gt;+ setCapacidadeTotal(capacidadeTotal: int): void&lt;br&gt;+ getCapacidadeDisponivel(): int&lt;br&gt;+ setCapacidadeDisponivel(capacidadeDisponivel: int): void&lt;br&gt;+ getPrecoBase(): double&lt;br&gt;+ setPrecoBase(precoBase: double): void&lt;br&gt;+ getStatus(): StatusEvento&lt;br&gt;+ setStatus(status: StatusEvento): void&lt;br&gt;+ percentualVendido(): double&lt;br&gt;+ temCapacidadeDisponivel(): boolean&lt;br&gt;+ decrementarCapacidade(): void" vertex="1">
+          <mxGeometry height="378" width="400" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="bilhete" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=3;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="Bilhete" vertex="1">
+          <mxGeometry height="550" width="390" x="660" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="bilhete_a" parent="bilhete" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="# idBilhete: Integer&lt;br&gt;# codigo: String&lt;br&gt;# tipo: TipoBilhete&lt;br&gt;# lote: int&lt;br&gt;# preco: double&lt;br&gt;# dataCompra: LocalDateTime&lt;br&gt;# status: StatusBilhete&lt;br&gt;# idCliente: Integer&lt;br&gt;# idEvento: Integer&lt;br&gt;# adicionais: List&amp;lt;AdicionalBilhete&amp;gt;" vertex="1">
+          <mxGeometry height="170" width="390" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="bilhete_l" parent="bilhete" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;" value="" vertex="1">
+          <mxGeometry height="8" width="390" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="bilhete_m" parent="bilhete" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="&lt;i&gt;+ getMultiplicadorPreco(): double&lt;/i&gt;&lt;br&gt;+ getIdBilhete(): Integer&lt;br&gt;+ setIdBilhete(idBilhete: Integer): void&lt;br&gt;+ getCodigo(): String&lt;br&gt;+ setCodigo(codigo: String): void&lt;br&gt;+ getTipo(): TipoBilhete&lt;br&gt;+ getLote(): int&lt;br&gt;+ setLote(lote: int): void&lt;br&gt;+ getPreco(): double&lt;br&gt;+ setPreco(preco: double): void&lt;br&gt;+ getDataCompra(): LocalDateTime&lt;br&gt;+ setDataCompra(dataCompra: LocalDateTime): void&lt;br&gt;+ getStatus(): StatusBilhete&lt;br&gt;+ setStatus(status: StatusBilhete): void&lt;br&gt;+ getIdCliente(): Integer&lt;br&gt;+ setIdCliente(idCliente: Integer): void&lt;br&gt;+ getIdEvento(): Integer&lt;br&gt;+ setIdEvento(idEvento: Integer): void&lt;br&gt;+ getAdicionais(): List&amp;lt;AdicionalBilhete&amp;gt;&lt;br&gt;+ adicionarAdicional(adicional: AdicionalBilhete): void&lt;br&gt;+ getValorAdicionais(): BigDecimal" vertex="1">
+          <mxGeometry height="346" width="390" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="comprovante" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="Comprovante" vertex="1">
+          <mxGeometry height="294" width="390" x="1250" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="comprovante_a" parent="comprovante" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="- idComprovante: Integer&lt;br&gt;- codigoQR: String&lt;br&gt;- dataEmissao: LocalDateTime&lt;br&gt;- validadoNaEntrada: boolean&lt;br&gt;- idBilhete: Integer" vertex="1">
+          <mxGeometry height="90" width="390" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="comprovante_l" parent="comprovante" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;" value="" vertex="1">
+          <mxGeometry height="8" width="390" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="comprovante_m" parent="comprovante" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="+ getIdComprovante(): Integer&lt;br&gt;+ setIdComprovante(idComprovante: Integer): void&lt;br&gt;+ getCodigoQR(): String&lt;br&gt;+ setCodigoQR(codigoQR: String): void&lt;br&gt;+ getDataEmissao(): LocalDateTime&lt;br&gt;+ setDataEmissao(dataEmissao: LocalDateTime): void&lt;br&gt;+ isValidadoNaEntrada(): boolean&lt;br&gt;+ setValidadoNaEntrada(validadoNaEntrada: boolean): void&lt;br&gt;+ getIdBilhete(): Integer&lt;br&gt;+ setIdBilhete(idBilhete: Integer): void" vertex="1">
+          <mxGeometry height="170" width="390" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="adicionalbilhete" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="AdicionalBilhete" vertex="1">
+          <mxGeometry height="118" width="300" x="1250" y="434" as="geometry" />
+        </mxCell>
+        <mxCell id="adicionalbilhete_a" parent="adicionalbilhete" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="- tipo: TipoAdicional&lt;br&gt;- valor: BigDecimal" vertex="1">
+          <mxGeometry height="42" width="300" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="adicionalbilhete_l" parent="adicionalbilhete" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;" value="" vertex="1">
+          <mxGeometry height="8" width="300" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="adicionalbilhete_m" parent="adicionalbilhete" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="+ getTipo(): TipoAdicional&lt;br&gt;+ getValor(): BigDecimal" vertex="1">
+          <mxGeometry height="42" width="300" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="pista" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="BilhetePista" vertex="1">
+          <mxGeometry height="52" width="240" x="471" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="pista_m" parent="pista" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="+ getMultiplicadorPreco(): double" vertex="1">
+          <mxGeometry height="26" width="240" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="vip" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="BilheteVIP" vertex="1">
+          <mxGeometry height="52" width="240" x="735" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="vip_m" parent="vip" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="+ getMultiplicadorPreco(): double" vertex="1">
+          <mxGeometry height="26" width="240" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="camarote" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="BilheteCamarote" vertex="1">
+          <mxGeometry height="52" width="240" x="999" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="camarote_m" parent="camarote" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="+ getMultiplicadorPreco(): double" vertex="1">
+          <mxGeometry height="26" width="240" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ingressobase" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="IngressoBase" vertex="1">
+          <mxGeometry height="118" width="220" x="60" y="1252" as="geometry" />
+        </mxCell>
+        <mxCell id="ingressobase_a" parent="ingressobase" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="- descricao: String&lt;br&gt;- valor: BigDecimal" vertex="1">
+          <mxGeometry height="42" width="220" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ingressobase_l" parent="ingressobase" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="ingressobase_m" parent="ingressobase" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="+ getDescricao(): String&lt;br&gt;+ getValor(): BigDecimal" vertex="1">
+          <mxGeometry height="42" width="220" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="itemingresso" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="ItemIngresso" vertex="1">
+          <mxGeometry height="82" width="270" x="430" y="1252" as="geometry" />
+        </mxCell>
+        <mxCell id="itemingresso_m" parent="itemingresso" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="&lt;i&gt;+ getDescricao(): String&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ getValor(): BigDecimal&lt;/i&gt;" vertex="1">
+          <mxGeometry height="42" width="270" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="decorator" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=3;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="AdicionalDecorator" vertex="1">
+          <mxGeometry height="164" width="380" x="375" y="1454" as="geometry" />
+        </mxCell>
+        <mxCell id="decorator_a" parent="decorator" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="- item: ItemIngresso" vertex="1">
+          <mxGeometry height="26" width="380" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="decorator_l" parent="decorator" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;" value="" vertex="1">
+          <mxGeometry height="8" width="380" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="decorator_m" parent="decorator" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="&lt;i&gt;+ getTipo(): TipoAdicional&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ getDescricaoAdicional(): String&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ getValorAdicional(): BigDecimal&lt;/i&gt;&lt;br&gt;+ getDescricao(): String&lt;br&gt;+ getValor(): BigDecimal" vertex="1">
+          <mxGeometry height="90" width="380" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="jersey" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="JerseyDecorator" vertex="1">
+          <mxGeometry height="118" width="260" x="155" y="1738" as="geometry" />
+        </mxCell>
+        <mxCell id="jersey_a" parent="jersey" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="&lt;u&gt;- VALOR: BigDecimal = 119.90&lt;/u&gt;" vertex="1">
+          <mxGeometry height="26" width="260" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="jersey_l" parent="jersey" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;" value="" vertex="1">
+          <mxGeometry height="8" width="260" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="jersey_m" parent="jersey" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="+ getTipo(): TipoAdicional&lt;br&gt;+ getDescricaoAdicional(): String&lt;br&gt;+ getValorAdicional(): BigDecimal" vertex="1">
+          <mxGeometry height="58" width="260" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="autografo" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="AutografoDecorator" vertex="1">
+          <mxGeometry height="118" width="260" x="435" y="1738" as="geometry" />
+        </mxCell>
+        <mxCell id="autografo_a" parent="autografo" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="&lt;u&gt;- VALOR: BigDecimal = 59.90&lt;/u&gt;" vertex="1">
+          <mxGeometry height="26" width="260" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="autografo_l" parent="autografo" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;" value="" vertex="1">
+          <mxGeometry height="8" width="260" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="autografo_m" parent="autografo" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="+ getTipo(): TipoAdicional&lt;br&gt;+ getDescricaoAdicional(): String&lt;br&gt;+ getValorAdicional(): BigDecimal" vertex="1">
+          <mxGeometry height="58" width="260" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="foto" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="FotoJogadorDecorator" vertex="1">
+          <mxGeometry height="118" width="260" x="715" y="1738" as="geometry" />
+        </mxCell>
+        <mxCell id="foto_a" parent="foto" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="&lt;u&gt;- VALOR: BigDecimal = 89.90&lt;/u&gt;" vertex="1">
+          <mxGeometry height="26" width="260" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="foto_l" parent="foto" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;" value="" vertex="1">
+          <mxGeometry height="8" width="260" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="foto_m" parent="foto" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="+ getTipo(): TipoAdicional&lt;br&gt;+ getDescricaoAdicional(): String&lt;br&gt;+ getValorAdicional(): BigDecimal" vertex="1">
+          <mxGeometry height="58" width="260" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="tipoadicional" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="TipoAdicional" vertex="1">
+          <mxGeometry height="148" width="300" x="1250" y="1429.2" as="geometry" />
+        </mxCell>
+        <mxCell id="tipoadicional_a" parent="tipoadicional" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="JERSEY&lt;br&gt;AUTOGRAFO&lt;br&gt;FOTO_JOGADOR" vertex="1">
+          <mxGeometry height="58" width="300" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tipoadicional_l" parent="tipoadicional" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;" value="" vertex="1">
+          <mxGeometry height="8" width="300" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="tipoadicional_m" parent="tipoadicional" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="&lt;u&gt;+ values(): TipoAdicional[]&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ valueOf(nome: String): TipoAdicional&lt;/u&gt;" vertex="1">
+          <mxGeometry height="42" width="300" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="factory" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="AdicionalDecoratorFactory" vertex="1">
+          <mxGeometry height="68" width="500" x="1045" y="1738" as="geometry" />
+        </mxCell>
+        <mxCell id="factory_m" parent="factory" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="&lt;u&gt;+ criar(tipo: TipoAdicional, item: ItemIngresso): AdicionalDecorator&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ catalogo(): List&amp;lt;OpcaoAdicional&amp;gt;&lt;/u&gt;" vertex="1">
+          <mxGeometry height="42" width="500" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="opcao" parent="1" style="swimlane;html=1;whiteSpace=wrap;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=0;resizeParentMax=0;collapsible=0;marginBottom=0;" value="OpcaoAdicional" vertex="1">
+          <mxGeometry height="164" width="300" x="1045" y="1876" as="geometry" />
+        </mxCell>
+        <mxCell id="opcao_a" parent="opcao" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="- tipo: TipoAdicional&lt;br&gt;- descricao: String&lt;br&gt;- valor: BigDecimal" vertex="1">
+          <mxGeometry height="58" width="300" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="opcao_l" parent="opcao" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;" value="" vertex="1">
+          <mxGeometry height="8" width="300" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="opcao_m" parent="opcao" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;spacingTop=-6;spacingBottom=-6;whiteSpace=wrap;overflow=hidden;" value="+ tipo(): TipoAdicional&lt;br&gt;+ descricao(): String&lt;br&gt;+ valor(): BigDecimal" vertex="1">
+          <mxGeometry height="58" width="300" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="nota" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;verticalAlign=top;spacing=6;" value="Cliente do padrão: o EmitirBilheteCommand aplica os decorators na compra do bilhete (ingresso base + adicionais escolhidos)." vertex="1">
+          <mxGeometry height="100" width="270" x="60" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="r_cli_bil" edge="1" parent="1" source="cliente" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;exitX=1;exitY=0.1538;exitDx=0;exitDy=0;entryX=0;entryY=0.1091;entryDx=0;entryDy=0;" target="bilhete" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_cli_bil_r0" connectable="0" parent="r_cli_bil" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=14;labelBackgroundColor=none;fontStyle=1" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_cli_bil_r1" connectable="0" parent="r_cli_bil" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=14;labelBackgroundColor=none;fontStyle=1" value="N" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_evt_bil" edge="1" parent="1" source="evento" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamond;startFill=0;startSize=16;endArrow=none;exitX=1;exitY=0.1031;exitDx=0;exitDy=0;entryX=0;entryY=0.9273;entryDx=0;entryDy=0;" target="bilhete" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_evt_bil_r0" connectable="0" parent="r_evt_bil" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=14;labelBackgroundColor=none;fontStyle=1" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint x="5" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_evt_bil_r1" connectable="0" parent="r_evt_bil" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=14;labelBackgroundColor=none;fontStyle=1" value="N" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_bil_comp" edge="1" parent="1" source="bilhete" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamond;startFill=1;startSize=16;endArrow=none;exitX=1;exitY=0.0909;exitDx=0;exitDy=0;entryX=0;entryY=0.1701;entryDx=0;entryDy=0;" target="comprovante" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_bil_comp_r0" connectable="0" parent="r_bil_comp" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=14;fontStyle=1;labelBackgroundColor=none;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint x="5" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_bil_comp_r1" connectable="0" parent="r_bil_comp" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=14;fontStyle=1;labelBackgroundColor=none;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint x="4" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_bil_adic" edge="1" parent="1" source="bilhete" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamond;startFill=1;startSize=16;endArrow=none;exitX=1;exitY=0.7527;exitDx=0;exitDy=0;entryX=0;entryY=0.4237;entryDx=0;entryDy=0;" target="adicionalbilhete" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_bil_adic_r0" connectable="0" parent="r_bil_adic" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;fontSize=14;fontStyle=1" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint x="5" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_bil_adic_r1" connectable="0" parent="r_bil_adic" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;fontSize=14;fontStyle=1" value="N" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_adic_tipo" edge="1" parent="1" source="adicionalbilhete" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;endSize=12;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="tipoadicional" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_her_pista" edge="1" parent="1" source="pista" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=16;startArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="bilhete" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_her_vip" edge="1" parent="1" source="vip" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=16;startArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="bilhete" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_her_camarote" edge="1" parent="1" source="camarote" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=16;startArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="bilhete" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_real_base" edge="1" parent="1" source="ingressobase" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;endFill=0;endSize=16;startArrow=none;exitX=1;exitY=0.1737;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="itemingresso" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_real_dec" edge="1" parent="1" source="decorator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;endFill=0;endSize=16;startArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="itemingresso" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_assoc_item" edge="1" parent="1" source="decorator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;endSize=12;startArrow=none;exitX=0;exitY=0.12;exitDx=0;exitDy=0;entryX=0;entryY=0.85;entryDx=0;entryDy=0;" target="itemingresso" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_assoc_item_r0" connectable="0" parent="r_assoc_item" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=14;fontStyle=1;labelBackgroundColor=none;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint x="-12" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_assoc_item_r1" connectable="0" parent="r_assoc_item" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=14;fontStyle=1;labelBackgroundColor=none;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint x="7" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r_dep_tipo" edge="1" parent="1" source="decorator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;endSize=12;startArrow=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="tipoadicional" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_her_jersey" edge="1" parent="1" source="jersey" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=16;startArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="decorator" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_her_autografo" edge="1" parent="1" source="autografo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=16;startArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="decorator" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_her_foto" edge="1" parent="1" source="foto" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=16;startArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="decorator" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_dep_fac_dec" edge="1" parent="1" source="factory" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;endSize=12;startArrow=none;exitX=0.06;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" target="decorator" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_dep_fac_opc" edge="1" parent="1" source="factory" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;endSize=12;startArrow=none;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=0.16666666666666666;entryY=0;entryDx=0;entryDy=0;" target="opcao" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
