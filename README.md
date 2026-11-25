@@ -126,7 +126,6 @@ item.getValor();                        // precoDoLote + 119,90 + 89,90
 
 ## Testes Unitários Automatizados
 
-Escritos seguindo o material do Prof. Pedro Toledo ("Spring Boot — Testes Unitários").
 
 ```bash
 mvn test
