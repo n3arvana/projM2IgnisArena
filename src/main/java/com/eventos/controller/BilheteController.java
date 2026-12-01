@@ -19,10 +19,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * MVC - Controller: não conhece SQL nem regra de precificação —
- * apenas delega ao Command apropriado através do Invoker.
- */
 public class BilheteController {
 
     private final BilheteDAO bilheteDAO;
@@ -42,7 +38,6 @@ public class BilheteController {
         return emitir(idEvento, idCliente, tipo, List.of());
     }
 
-    /** Emissão com adicionais (Jersey, Autógrafo, Foto), aplicados via Decorator dentro do Command. */
     public EmitirBilheteResultado emitir(Integer idEvento, Integer idCliente, TipoBilhete tipo,
                                           Collection<TipoAdicional> adicionais) {
         EmitirBilheteCommand command = new EmitirBilheteCommand(
@@ -50,7 +45,6 @@ public class BilheteController {
         return invoker.executar(command);
     }
 
-    /** Catálogo de adicionais disponíveis na compra, com descrição e preço. */
     public List<OpcaoAdicional> listarAdicionaisDisponiveis() {
         return AdicionalDecoratorFactory.catalogo();
     }
@@ -65,7 +59,6 @@ public class BilheteController {
         return invoker.executar(command);
     }
 
-    /** Consulta o comprovante/QR vinculado a um bilhete (relacionamento 1:1). */
     public Optional<Comprovante> consultarComprovante(Integer idBilhete) {
         return comprovanteDAO.consultarPorBilhete(idBilhete);
     }

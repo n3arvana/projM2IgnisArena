@@ -15,13 +15,6 @@ import com.eventos.dao.impl.EventoDAOJDBC;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * Único ponto do projeto onde o Spring conhece as implementações
- * concretas (*DAOJDBC). Controllers e Commands continuam sem
- * nenhuma dependência de Spring — são POJOs comuns, como na
- * versão console. Isso é o mesmo papel que o composition root
- * do Main.java tinha, só que delegado ao container.
- */
 @Configuration
 public class AppConfig {
 

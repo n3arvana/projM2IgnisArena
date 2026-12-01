@@ -28,14 +28,6 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-/**
- * Testes unitários da funcionalidade "Emitir bilhete" (EmitirBilheteCommand),
- * que reúne Command, Factory Method, precificação por lote e Decorator.
- *
- * Padrão AAA (Arrange, Act, Assert). Como a funcionalidade acessa o banco de
- * dados através dos DAOs, eles são simulados com Mockito (Opção 3 do material:
- * "Simular os dados com o Mockito"), então os testes não dependem de banco.
- */
 @ExtendWith(MockitoExtension.class)
 class EmitirBilheteCommandTest {
 
@@ -55,22 +47,20 @@ class EmitirBilheteCommandTest {
     @Test
     @DisplayName("Cenário positivo: emite bilhete com adicionais, soma o preço, grava, debita a vaga e gera o comprovante")
     void deveEmitirBilheteComAdicionaisDebitarVagaEGerarComprovante() {
-        // Arrange
+
         Evento evento = criarEvento(100, 100);
         when(eventoDAO.consultarPorId(ID_EVENTO)).thenReturn(Optional.of(evento));
         EmitirBilheteCommand comando = criarComando(ID_EVENTO, TipoBilhete.PISTA,
                 TipoAdicional.JERSEY, TipoAdicional.FOTO_JOGADOR);
 
-        // Act
         EmitirBilheteResultado resultado = comando.executar();
 
-        // Assert
         ArgumentCaptor<Bilhete> bilheteGravado = ArgumentCaptor.forClass(Bilhete.class);
         verify(bilheteDAO).inserir(bilheteGravado.capture());
         verify(eventoDAO).atualizarCapacidadeDisponivel(ID_EVENTO, 99);
         verify(comprovanteDAO).inserir(resultado.getComprovante());
 
-        assertThat(resultado.getValorTotal()).isEqualByComparingTo("279.80"); // 70,00 + 119,90 + 89,90
+        assertThat(resultado.getValorTotal()).isEqualByComparingTo("279.80");
         assertThat(resultado.getDescricao())
                 .isEqualTo("Ingresso PISTA (lote 1) + Jersey (à sua escolha) + Foto com Jogador");
         assertThat(bilheteGravado.getValue()).isSameAs(resultado.getBilhete());
@@ -81,15 +71,13 @@ class EmitirBilheteCommandTest {
     @Test
     @DisplayName("Cenário negativo: recusa emitir bilhete para um evento que não existe e não grava nada")
     void deveFalharQuandoEventoNaoExiste() {
-        // Arrange
+
         when(eventoDAO.consultarPorId(ID_EVENTO_INEXISTENTE)).thenReturn(Optional.empty());
         EmitirBilheteCommand comando = criarComando(ID_EVENTO_INEXISTENTE, TipoBilhete.VIP,
                 TipoAdicional.JERSEY);
 
-        // Act
         Throwable erro = catchThrowable(comando::executar);
 
-        // Assert (a API traduz esta exceção em HTTP 404: id inexistente)
         assertThat(erro)
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Evento não encontrado: 99");

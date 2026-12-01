@@ -45,6 +45,18 @@
     <build>
         <finalName>eventos-esports</finalName>
         <plugins>
+            <!-- Tests usam um banco em memória isolado; nunca apontam para o banco local da aplicação. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <systemPropertyVariables>
+                        <db.url>jdbc:h2:mem:ignis-arena-test;DB_CLOSE_DELAY=-1</db.url>
+                        <db.user>sa</db.user>
+                        <db.password></db.password>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
             <!-- Empacota como jar executável com servidor web embutido -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>

@@ -2,10 +2,6 @@ package com.eventos.model;
 
 import java.time.LocalDateTime;
 
-/**
- * Relacionamento 1:1 com Bilhete: cada bilhete emitido gera
- * exatamente um comprovante/QR Code de validação de entrada.
- */
 public class Comprovante {
 
     private Integer idComprovante;

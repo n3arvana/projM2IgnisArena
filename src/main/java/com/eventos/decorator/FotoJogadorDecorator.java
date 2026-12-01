@@ -4,7 +4,6 @@ import com.eventos.model.TipoAdicional;
 
 import java.math.BigDecimal;
 
-/** DECORATOR - ConcreteDecorator: adiciona uma foto com um jogador ao final da série. */
 public class FotoJogadorDecorator extends AdicionalDecorator {
 
     private static final BigDecimal VALOR = new BigDecimal("89.90");

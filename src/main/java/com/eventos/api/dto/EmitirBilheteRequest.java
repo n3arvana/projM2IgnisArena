@@ -6,8 +6,8 @@ public class EmitirBilheteRequest {
 
     private Integer idEvento;
     private Integer idCliente;
-    private String tipo; // PISTA, VIP ou CAMAROTE
-    private List<String> adicionais; // opcional: JERSEY, AUTOGRAFO, FOTO_JOGADOR
+    private String tipo;
+    private List<String> adicionais;
 
     public Integer getIdEvento() {
         return idEvento;

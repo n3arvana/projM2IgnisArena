@@ -4,7 +4,7 @@ public class EventoRequest {
 
     private String nome;
     private String jogo;
-    private String dataHora; // ISO-8601, ex: 2026-10-15T19:00:00
+    private String dataHora;
     private String local;
     private String endereco;
     private int capacidadeTotal;

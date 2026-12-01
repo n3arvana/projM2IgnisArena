@@ -5,14 +5,6 @@ import com.eventos.model.TipoAdicional;
 import java.math.BigDecimal;
 import java.util.Objects;
 
-/**
- * DECORATOR - Decorator abstrato.
- *
- * Implementa ItemIngresso e guarda uma referência para outro ItemIngresso
- * (o item decorado). Ao ser consultado, delega ao item decorado e acrescenta
- * a sua própria contribuição (descrição e valor). Cada adicional concreto só
- * precisa dizer quem é, como se chama e quanto custa.
- */
 public abstract class AdicionalDecorator implements ItemIngresso {
 
     private static final String SEPARADOR = " + ";

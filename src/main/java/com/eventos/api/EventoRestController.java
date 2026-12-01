@@ -17,10 +17,6 @@ import org.springframework.web.bind.annotation.RestController;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/**
- * Endpoints REST de Evento. Esta classe é a única "tradutora" entre
- * HTTP/JSON e o EventoController — nenhuma regra de negócio mora aqui.
- */
 @RestController
 @RequestMapping("/api/eventos")
 public class EventoRestController {

@@ -28,12 +28,10 @@ public class EmitirBilheteResultado {
         return comprovante;
     }
 
-    /** Descrição completa da compra, montada pelos Decorators (ex: "Ingresso VIP (lote 1) + Jersey ..."). */
     public String getDescricao() {
         return descricao;
     }
 
-    /** Valor final pago: ingresso (com preço do lote) mais todos os adicionais. */
     public BigDecimal getValorTotal() {
         return valorTotal;
     }

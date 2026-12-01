@@ -2,12 +2,6 @@ package com.eventos.command;
 
 import com.eventos.model.Evento;
 
-/**
- * Regra de negócio automatizada: define o lote e o multiplicador
- * de preço conforme o percentual já vendido do evento.
- * Extraída em classe própria para manter EmitirBilheteCommand
- * enxuto (Object Calisthenics: uma responsabilidade por classe).
- */
 public class CalculadoraLote {
 
     private static final double LIMITE_LOTE_1 = 50.0;

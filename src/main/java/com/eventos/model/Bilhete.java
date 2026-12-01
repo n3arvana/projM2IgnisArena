@@ -6,11 +6,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Produto abstrato do Factory Method (ver BilheteFactory).
- * Cada subtipo (Pista, VIP, Camarote) define seu próprio
- * multiplicador de preço sobre o precoBase do evento.
- */
 public abstract class Bilhete {
 
     protected Integer idBilhete;
@@ -28,7 +23,6 @@ public abstract class Bilhete {
         this.tipo = tipo;
     }
 
-    /** Multiplicador aplicado sobre o preço base do evento. */
     public abstract double getMultiplicadorPreco();
 
     public Integer getIdBilhete() {
@@ -107,7 +101,6 @@ public abstract class Bilhete {
         adicionais.add(adicional);
     }
 
-    /** Soma do valor de todos os adicionais comprados com este bilhete. */
     public BigDecimal getValorAdicionais() {
         return adicionais.stream()
                 .map(AdicionalBilhete::getValor)

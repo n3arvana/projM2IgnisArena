@@ -6,7 +6,7 @@ public class ClienteRequest {
     private String cpf;
     private String email;
     private String telefone;
-    private String dataNascimento; // ISO-8601, ex: 2000-05-20
+    private String dataNascimento;
     private String endereco;
 
     public String getNome() {

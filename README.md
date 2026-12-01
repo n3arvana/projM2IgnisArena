@@ -131,12 +131,19 @@ item.getValor();                        // precoDoLote + 119,90 + 89,90
 mvn test
 ```
 
+Os testes usam dois níveis: testes unitários com Mockito para regras isoladas e
+testes de integração com H2 em memória para validar o fluxo de emissão e os DAOs
+JDBC. O Maven configura `db.url` apenas na execução do Surefire; assim, os testes
+não escrevem no banco local da aplicação. Cada teste de integração recria o
+schema e começa sem dados.
+
 | Conceito do material | Como foi aplicado no projeto |
 |---|---|
 | **Spring Boot Starter Test** (JUnit, Mockito, AssertJ) | dependência `spring-boot-starter-test` (scope `test`) no `pom.xml`; `@Test` (JUnit 5), `@Mock`/`when`/`verify` (Mockito) e `assertThat` (AssertJ) |
 | **Padrão AAA** (Arrange, Act, Assert) | todo teste tem os três blocos marcados com `// Arrange`, `// Act` e `// Assert` |
 | **Cenário positivo e negativo** | cada funcionalidade tem 1 teste com dados válidos (positivo) e 1 com dados inválidos (negativo) |
-| **Testes que acessam BD: Opção 3 (Mockito)** | `EmitirBilheteCommand` usa DAOs, então no teste eles são `@Mock` (`@ExtendWith(MockitoExtension.class)`): rápido e sem banco. As Opções 1 e 2 (cópia do BD / H2) servem para testar o SQL das DAOs, que não é o foco destas funcionalidades |
+| **Testes unitários com Mockito** | `EmitirBilheteCommandTest` simula os DAOs para testar as regras do comando de forma rápida e isolada |
+| **Testes de integração com H2** | `EmitirBilheteCommandH2Test` executa o fluxo com DAOs JDBC reais e confirma que bilhete, adicionais, comprovante e capacidade foram persistidos corretamente |
 | **"Retorna 404 quando o id não existir"** | cenário negativo da emissão: evento inexistente lança `IllegalArgumentException`, que o `ApiExceptionHandler` traduz em HTTP 404 |
 | **Falso negativo / teste de casos opostos** | para garantir que um teste não passa com o código quebrado, cada regra foi sabotada de propósito (ex.: trocar o preço da Jersey) e conferido que algum teste falhou |
 | **Record** | `OpcaoAdicional` (catálogo de adicionais) é um `record` |
@@ -145,7 +152,8 @@ mvn test
 |---|---|---|---|
 | Padrão Decorator (adicionais) | `AdicionalDecoratorTest` | soma do valor e descrição encadeada dos adicionais | ingresso nulo lança `NullPointerException` |
 | Precificação por lote | `CalculadoraLoteTest` | lote pelo percentual vendido (limites de 50% e 80%) e multiplicador de cada lote | lote inexistente (0 ou 4) lança `IllegalArgumentException` |
-| Emitir bilhete | `EmitirBilheteCommandTest` | emissão com adicionais: soma, grava, debita vaga e gera comprovante | evento inexistente lança `IllegalArgumentException` (404) e nada é gravado |
+| Emitir bilhete (unitário) | `EmitirBilheteCommandTest` | emissão com adicionais e interações esperadas com os DAOs simulados | evento inexistente lança `IllegalArgumentException` (404) |
+| Emitir bilhete (integração H2) | `EmitirBilheteCommandH2Test` | gravação e leitura de bilhete, adicionais, comprovante e capacidade usando os DAOs JDBC | evento lotado não cria bilhete nem comprovante e mantém a capacidade em zero |
 
 Exemplo de teste (padrão AAA):
 

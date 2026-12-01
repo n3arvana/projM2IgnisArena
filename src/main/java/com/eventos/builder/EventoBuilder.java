@@ -5,12 +5,6 @@ import com.eventos.model.StatusEvento;
 
 import java.time.LocalDateTime;
 
-/**
- * BUILDER: constrói um Evento passo a passo, validando dados
- * obrigatórios antes de permitir o build() final. Evita um
- * construtor telescópico com 7+ parâmetros em Evento e mantém
- * a montagem do objeto fora do modelo de domínio.
- */
 public class EventoBuilder {
 
     private String nome;

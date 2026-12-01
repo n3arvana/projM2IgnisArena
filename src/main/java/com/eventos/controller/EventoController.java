@@ -8,11 +8,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * MVC - Controller: orquestra Builder + DAO, sem conter regra de
- * acesso a dados (isso fica na DAO) nem lógica de apresentação
- * (isso fica na View).
- */
 public class EventoController {
 
     private final EventoDAO eventoDAO;
@@ -36,11 +31,6 @@ public class EventoController {
         return eventoDAO.inserir(evento);
     }
 
-    /**
-     * Atualiza os dados editáveis do evento, recalculando a capacidade
-     * disponível proporcionalmente caso a capacidade total mude
-     * (preservando a quantidade de bilhetes já vendidos).
-     */
     public Evento atualizar(Integer idEvento, String nome, String jogo, LocalDateTime dataHora,
                              String local, String endereco, int capacidadeTotal, double precoBase) {
         Evento existente = buscarOuFalhar(idEvento);

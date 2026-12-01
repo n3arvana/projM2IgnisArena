@@ -2,10 +2,6 @@ package com.eventos.model;
 
 import java.time.LocalDateTime;
 
-/**
- * Entidade Evento (e-sports presencial).
- * Construída obrigatoriamente via EventoBuilder (padrão Builder).
- */
 public class Evento {
 
     private Integer idEvento;
@@ -19,12 +15,6 @@ public class Evento {
     private double precoBase;
     private StatusEvento status;
 
-    /**
-     * Construtor visível apenas para uso interno do EventoBuilder
-     * (única forma suportada de montar um Evento válido). Não é
-     * privado por estarem em pacotes diferentes, mas a convenção
-     * do projeto é: sempre use EventoBuilder, nunca "new Evento()".
-     */
     public Evento() {
     }
 
@@ -108,10 +98,6 @@ public class Evento {
         this.status = status;
     }
 
-    /**
-     * Percentual de ingressos já vendidos. Usado pela automação
-     * de precificação dinâmica (ver EmitirBilheteCommand).
-     */
     public double percentualVendido() {
         if (capacidadeTotal == 0) {
             return 0;

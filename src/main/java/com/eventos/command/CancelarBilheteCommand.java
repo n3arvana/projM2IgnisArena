@@ -6,10 +6,6 @@ import com.eventos.model.Bilhete;
 import com.eventos.model.Evento;
 import com.eventos.model.StatusBilhete;
 
-/**
- * COMMAND: cancela um bilhete e devolve a vaga à capacidade
- * disponível do evento (mantém a integridade do relacionamento 1:n).
- */
 public class CancelarBilheteCommand implements Command<Bilhete> {
 
     private final BilheteDAO bilheteDAO;

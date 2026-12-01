@@ -7,11 +7,6 @@ import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * FACTORY METHOD para os decorators: transforma um TipoAdicional (que chega
- * da API/banco) no Decorator concreto correspondente, evitando que o resto
- * do sistema faça "new JerseyDecorator(...)" e conheça as classes concretas.
- */
 public final class AdicionalDecoratorFactory {
 
     private AdicionalDecoratorFactory() {
@@ -25,7 +20,6 @@ public final class AdicionalDecoratorFactory {
         };
     }
 
-    /** Catálogo de adicionais disponíveis, com descrição e preço de cada um. */
     public static List<OpcaoAdicional> catalogo() {
         ItemIngresso semValor = new IngressoBase("", BigDecimal.ZERO);
         return Arrays.stream(TipoAdicional.values())

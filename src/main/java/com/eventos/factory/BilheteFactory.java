@@ -8,11 +8,6 @@ import com.eventos.model.TipoBilhete;
 
 import java.util.UUID;
 
-/**
- * FACTORY METHOD: centraliza a criação dos subtipos de Bilhete,
- * de modo que Controller/Command nunca façam "new BilhetePista()"
- * diretamente (baixo acoplamento com as classes concretas).
- */
 public class BilheteFactory {
 
     public static Bilhete criarBilhete(TipoBilhete tipo) {

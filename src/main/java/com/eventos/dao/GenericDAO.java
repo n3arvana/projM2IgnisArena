@@ -3,10 +3,6 @@ package com.eventos.dao;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Contrato comum às DAOs do projeto (padrão DAO).
- * Controllers dependem desta interface, nunca da implementação JDBC.
- */
 public interface GenericDAO<T, ID> {
 
     T inserir(T entidade);

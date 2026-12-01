@@ -4,10 +4,6 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-/**
- * Ponto único de acesso à conexão JDBC. Isolar isso aqui é o que
- * permite trocar de banco (H2, MySQL, PostgreSQL) sem tocar nas DAOs.
- */
 public final class ConnectionFactory {
 
     private static final String URL =

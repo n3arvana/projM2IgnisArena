@@ -15,11 +15,6 @@ import com.eventos.dao.impl.ComprovanteDAOJDBC;
 import com.eventos.dao.impl.EventoDAOJDBC;
 import com.eventos.view.MenuView;
 
-/**
- * Composition root: monta as dependências concretas (JDBC) e as
- * injeta nos Controllers via as interfaces DAO. É o único lugar
- * do projeto que conhece as implementações concretas.
- */
 public class Main {
 
     public static void main(String[] args) {

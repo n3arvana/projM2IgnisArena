@@ -3,11 +3,6 @@ package com.eventos.model;
 import java.math.BigDecimal;
 import java.util.Objects;
 
-/**
- * Adicional efetivamente comprado junto com um Bilhete (relação 1:n,
- * o adicional não existe sem o bilhete). O valor é gravado no momento
- * da compra, assim uma mudança futura de preço não altera o histórico.
- */
 public class AdicionalBilhete {
 
     private final TipoAdicional tipo;

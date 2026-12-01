@@ -4,12 +4,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
 
-/**
- * DECORATOR - ConcreteComponent.
- *
- * O ingresso "puro", sem nenhum adicional. É o objeto que os decorators
- * vão embrulhando, um por cima do outro.
- */
 public class IngressoBase implements ItemIngresso {
 
     private static final int CASAS_DECIMAIS = 2;

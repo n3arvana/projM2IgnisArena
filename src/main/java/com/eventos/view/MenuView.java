@@ -12,10 +12,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Scanner;
 
-/**
- * MVC - View: apenas interação com o usuário (console). Não acessa
- * DAO nem regra de negócio diretamente — sempre via Controller.
- */
 public class MenuView {
 
     private final Scanner scanner = new Scanner(System.in);

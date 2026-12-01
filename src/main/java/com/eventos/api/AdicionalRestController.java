@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-/** Catálogo de adicionais que podem ser comprados junto com o bilhete. */
 @RestController
 @RequestMapping("/api/adicionais")
 public class AdicionalRestController {

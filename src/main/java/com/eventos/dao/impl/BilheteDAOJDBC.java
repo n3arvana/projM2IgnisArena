@@ -31,7 +31,6 @@ public class BilheteDAOJDBC implements BilheteDAO {
     private static final String SQL_INSERIR_ADICIONAL =
             "INSERT INTO bilhete_adicional (id_bilhete, tipo, valor) VALUES (?, ?, ?)";
 
-    /** Grava o bilhete e seus adicionais na mesma transação (ou grava tudo, ou nada). */
     @Override
     public Bilhete inserir(Bilhete bilhete) {
         try (Connection con = ConnectionFactory.getConnection()) {
@@ -157,7 +156,6 @@ public class BilheteDAOJDBC implements BilheteDAO {
         }
     }
 
-    /** Busca os adicionais de todos os bilhetes de uma vez (uma única consulta, sem N+1). */
     private void carregarAdicionais(Connection con, List<Bilhete> bilhetes) throws SQLException {
         if (bilhetes.isEmpty()) {
             return;
@@ -189,8 +187,7 @@ public class BilheteDAOJDBC implements BilheteDAO {
 
     private Bilhete mapear(ResultSet rs) throws SQLException {
         TipoBilhete tipo = TipoBilhete.valueOf(rs.getString("tipo"));
-        // Reaproveita o Factory Method também na leitura, garantindo
-        // que o objeto reconstruído tenha o multiplicador correto.
+
         Bilhete bilhete = BilheteFactory.criarBilhete(tipo);
         bilhete.setIdBilhete(rs.getInt("id_bilhete"));
         bilhete.setCodigo(rs.getString("codigo"));

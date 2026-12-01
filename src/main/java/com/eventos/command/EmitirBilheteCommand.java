@@ -23,15 +23,6 @@ import java.util.EnumSet;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * COMMAND: encapsula a funcionalidade que automatiza um processo de
- * negócio — emissão de bilhete com cálculo de preço dinâmico por lote,
- * criação do comprovante (1:1) e atualização de capacidade do evento (1:n).
- *
- * Com o M2, a emissão também aceita adicionais (Jersey, Autógrafo, Foto):
- * cada um é aplicado como um DECORATOR sobre o ingresso, e o valor final
- * vem do item decorado (ver pacote com.eventos.decorator).
- */
 public class EmitirBilheteCommand implements Command<EmitirBilheteResultado> {
 
     private final EventoDAO eventoDAO;
@@ -104,11 +95,6 @@ public class EmitirBilheteCommand implements Command<EmitirBilheteResultado> {
         return bilhete;
     }
 
-    /**
-     * Ponto onde o padrão Decorator entra em ação: parte do ingresso base
-     * (com o preço do lote) e embrulha, um por vez, cada adicional escolhido.
-     * O valor final do bilhete passa a ser o valor do item decorado.
-     */
     private ItemIngresso decorarComAdicionais(Bilhete bilhete) {
         ItemIngresso item = new IngressoBase(descreverIngresso(bilhete), BigDecimal.valueOf(bilhete.getPreco()));
         for (TipoAdicional tipo : adicionais) {
@@ -129,7 +115,6 @@ public class EmitirBilheteCommand implements Command<EmitirBilheteResultado> {
         return new Comprovante(codigoQR, LocalDateTime.now(), bilhete.getIdBilhete());
     }
 
-    /** Remove repetições (o mesmo adicional não pode ser comprado duas vezes no mesmo bilhete). */
     private static Set<TipoAdicional> semRepeticao(Collection<TipoAdicional> origem) {
         Set<TipoAdicional> conjunto = EnumSet.noneOf(TipoAdicional.class);
         if (origem != null) {

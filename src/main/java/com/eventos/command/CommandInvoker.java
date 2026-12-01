@@ -5,11 +5,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Invoker do padrão Command: desacopla quem solicita a operação
- * (Controller) de quem sabe executá-la (Command concreto), e
- * mantém um histórico simples de execuções.
- */
 public class CommandInvoker {
 
     private final List<String> historico = new ArrayList<>();

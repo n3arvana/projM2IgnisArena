@@ -4,7 +4,6 @@ import com.eventos.model.TipoAdicional;
 
 import java.math.BigDecimal;
 
-/** DECORATOR - ConcreteDecorator: adiciona o autógrafo de um jogador ao final da série. */
 public class AutografoDecorator extends AdicionalDecorator {
 
     private static final BigDecimal VALOR = new BigDecimal("59.90");

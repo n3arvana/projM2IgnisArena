@@ -6,10 +6,6 @@ import com.eventos.model.Bilhete;
 import com.eventos.model.Comprovante;
 import com.eventos.model.StatusBilhete;
 
-/**
- * COMMAND: valida a entrada do participante no evento a partir
- * do código QR do comprovante (relacionamento 1:1 com o bilhete).
- */
 public class CheckInCommand implements Command<Comprovante> {
 
     private final ComprovanteDAO comprovanteDAO;

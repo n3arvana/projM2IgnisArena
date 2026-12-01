@@ -7,10 +7,6 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-/**
- * Executa o schema.sql na inicialização, criando as tabelas caso
- * ainda não existam (idempotente, graças ao IF NOT EXISTS).
- */
 public final class DatabaseInitializer {
 
     private DatabaseInitializer() {

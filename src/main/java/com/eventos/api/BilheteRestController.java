@@ -30,7 +30,6 @@ public class BilheteRestController {
         this.bilheteController = bilheteController;
     }
 
-    /** Endpoint da automação de negócio: emite bilhete com preço dinâmico por lote. */
     @PostMapping("/emitir")
     public ResponseEntity<EmitirBilheteResultado> emitir(@RequestBody EmitirBilheteRequest requisicao) {
         EmitirBilheteResultado resultado = bilheteController.emitir(
@@ -71,7 +70,6 @@ public class BilheteRestController {
         return bilheteController.realizarCheckIn(requisicao.getCodigoQR());
     }
 
-    /** Acesso ao QR do bilhete, para exibir/validar sem precisar digitar o código. */
     @GetMapping("/{id}/comprovante")
     public ResponseEntity<Comprovante> buscarComprovante(@PathVariable Integer id) {
         return bilheteController.consultarComprovante(id)
