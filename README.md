@@ -15,6 +15,8 @@ o mesmo endpoint de automação de preço dinâmico, então o preço reflete
 o lote real no momento de cada emissão). Também há busca por ID para
 competidores e bilhetes.
 
+https://ignis-arenas.onrender.com
+
 ### Entidades
 - **Evento** (10 atributos): id, nome, jogo, dataHora, local, endereco,
   capacidadeTotal, capacidadeDisponivel, precoBase, status
